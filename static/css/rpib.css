@@ -180,11 +180,6 @@ a.rpib-contact-email {
 }
 
 @media screen and (max-width: 480px) {
-  .nav-back,
-  .navbar-logo {
-    margin-right: 1rem;
-  }
-
   .rpib-access-notice {
     padding: 1.25rem;
   }

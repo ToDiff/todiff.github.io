@@ -134,8 +134,10 @@
 
 /* ── Reset & Base ─────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-html.home-page { overflow-x: hidden; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
 
 body {
   font-family: 'Inter', 'Noto Sans', sans-serif;
@@ -830,7 +832,7 @@ body {
 }
 .feature-grid .card {
   flex: 0 1 320px;
-  min-width: 260px;
+  min-width: min(260px, 100%);
 }
 .feature-grid .card {
   text-align: center;
@@ -859,7 +861,7 @@ body {
 }
 .feature-video {
   flex: 0 1 480px;
-  min-width: 300px;
+  min-width: min(300px, 100%);
 }
 .feature-video video {
   width: 100%;
@@ -915,5 +917,14 @@ body {
   .stat-value { font-size: 1.75rem; }
   .stat-item { padding: 1rem; }
   .card { padding: 1.25rem; }
-  .stat-panels { grid-template-columns: 1fr 1fr; }
+  .stat-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-panel { padding-inline: 0.75rem; }
+  .stat-panel .panel-label { overflow-wrap: anywhere; }
+}
+
+@media screen and (max-width: 480px) {
+  .nav-back,
+  .navbar-logo { margin-right: 0.5rem; }
+  .nav-back { padding-inline: 0.5rem; }
+  .navbar-actions { gap: 0.5rem; }
 }
